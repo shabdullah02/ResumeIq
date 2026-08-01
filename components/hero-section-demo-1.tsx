@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { IconSun, IconMoon, IconSparkles, IconArrowRight } from "@tabler/icons-react";
+import { useRouter } from "next/navigation";
 
 // Separate Navbar component – now uses global theme via useTheme
 function Navbar() {
@@ -51,6 +52,7 @@ function Navbar() {
 }
 
 export default function HeroSectionOne() {
+  const router = useRouter();
   // No local state – theme is global
   return (
     <div className="relative min-h-screen bg-white dark:bg-black transition-colors duration-300 overflow-hidden">
@@ -114,12 +116,18 @@ export default function HeroSectionOne() {
           transition={{ duration: 0.4, delay: 1 }}
           className="mt-8 flex flex-wrap items-center justify-center gap-4"
         >
-          <button className="flex items-center gap-2 rounded-xl bg-black dark:bg-white px-7 py-3 text-sm font-semibold text-white dark:text-black hover:bg-black/80 dark:hover:bg-white/80 transition-colors">
-            Get Started Free <IconArrowRight size={16} />
-          </button>
-          <button className="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-7 py-3 text-sm font-semibold text-neutral-800 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
-            Test ATS Score
-          </button>
+        <button
+  onClick={() => router.push("/signin")}
+  className="flex items-center gap-2 rounded-xl bg-black dark:bg-white px-7 py-3 text-sm font-semibold text-white dark:text-black hover:bg-black/80 dark:hover:bg-white/80 transition-colors"
+>
+  Get Started Free <IconArrowRight size={16} />
+</button>
+<button
+  onClick={() => router.push("/analyze")}
+  className="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-7 py-3 text-sm font-semibold text-neutral-800 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
+>
+  Test ATS Score
+</button>
         </motion.div>
 
         {/* Social proof */}
